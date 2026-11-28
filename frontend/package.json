@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "dependencies": {
+    "keycloak-js": "26.2.1"
+  }
+}
+

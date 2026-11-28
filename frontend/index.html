@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SecureAccess document portal" />
+    <title>SecureAccess</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="card" aria-labelledby="app-title">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <h1 id="app-title">SecureAccess</h1>
+        <p class="subtitle">Secure Document Management System</p>
+
+        <div id="loading-view" class="status" role="status">Checking your session…</div>
+
+        <div id="public-view" hidden>
+          <button id="login-button" class="button button-primary button-large">Login</button>
+        </div>
+
+        <div id="authenticated-view" hidden>
+          <div class="identity">
+            <p>Welcome, <strong id="username"></strong></p>
+            <span id="role" class="role-badge"></span>
+          </div>
+
+          <div class="actions">
+            <button id="upload-toggle" class="button button-primary button-large">Upload</button>
+            <button id="view-button" class="button button-secondary button-large">View</button>
+          </div>
+
+          <form id="upload-form" class="panel" hidden>
+            <label for="document-file">Choose a PDF or TXT document (maximum 5 MB)</label>
+            <input id="document-file" name="file" type="file" accept=".pdf,.txt,application/pdf,text/plain" required />
+            <button type="submit" class="button button-primary">Upload document</button>
+          </form>
+
+          <section id="documents-panel" class="panel" hidden aria-labelledby="documents-title">
+            <h2 id="documents-title">Documents</h2>
+            <div id="documents-list"></div>
+          </section>
+
+          <button id="logout-button" class="button button-quiet">Logout</button>
+        </div>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+
